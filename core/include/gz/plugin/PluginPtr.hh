@@ -167,6 +167,24 @@ namespace gz
       /// instance held by _other.
       public: bool operator >=(const TemplatePluginPtr &_other) const;
 
+      /// \brief Comparison operator for a PluginPtr of a different type.
+      /// Without it, C++20 also considers the reversed comparison and some
+      /// compilers report the call as ambiguous.
+      /// \param[in] _other Plugin to compare to.
+      /// \returns True if this PluginPtr is holding the same plugin
+      /// instance as _other, otherwise returns false.
+      public: template <typename OtherPluginType>
+              bool operator ==(
+                  const TemplatePluginPtr<OtherPluginType> &_other) const;
+
+      /// \brief Comparison operator for a PluginPtr of a different type.
+      /// \param[in] _other Plugin to compare to.
+      /// \returns True if the pointer instance held by this PluginPtr is
+      /// different from the pointer instance held by _other.
+      public: template <typename OtherPluginType>
+              bool operator !=(
+                  const TemplatePluginPtr<OtherPluginType> &_other) const;
+
       /// \brief Produces a hash for the plugin instance that this PluginPtr is
       /// holding. This function allows PluginPtr instances to be used as values
       /// in a std::unordered_set<PluginPtr> or keys in a

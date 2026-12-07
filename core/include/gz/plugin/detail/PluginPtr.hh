@@ -139,6 +139,20 @@ namespace gz
     DETAIL_GZ_PLUGIN_PLUGINPTR_IMPLEMENT_OPERATOR( >= )  // NOLINT
 
     //////////////////////////////////////////////////
+    #define DETAIL_GZ_PLUGIN_PLUGINPTR_IMPLEMENT_OTHER_OPERATOR(op)\
+      template <typename PluginType>\
+      template <typename OtherPluginType>\
+      bool TemplatePluginPtr<PluginType>::operator op (\
+            const TemplatePluginPtr<OtherPluginType> &_other) const\
+      {\
+        return (this->dataPtr->PrivateGetInstancePtr() op \
+                _other.dataPtr->PrivateGetInstancePtr() );\
+      }
+
+    DETAIL_GZ_PLUGIN_PLUGINPTR_IMPLEMENT_OTHER_OPERATOR( == )  // NOLINT
+    DETAIL_GZ_PLUGIN_PLUGINPTR_IMPLEMENT_OTHER_OPERATOR( != )  // NOLINT
+
+    //////////////////////////////////////////////////
     template <typename PluginType>
     std::size_t TemplatePluginPtr<PluginType>::Hash() const
     {
