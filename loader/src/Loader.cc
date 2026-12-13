@@ -548,7 +548,7 @@ namespace gz
       }
 
       using PluginLoadFunctionSignature =
-          void(*)(void * const, const void ** const,
+          void(*)(const void * const, const void ** const,
                   int *, std::size_t *, std::size_t *);
 
       // Note: InfoHook (below) is a function with a signature that matches
